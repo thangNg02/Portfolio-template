@@ -1,0 +1,113 @@
+.skill-field {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+
+.skill-plane {
+  position: absolute;
+  inset: 0;
+  transform: translate3d(
+    calc(var(--field-pointer-x, 0px) * var(--field-depth)),
+    calc(var(--field-pointer-y, 0px) * var(--field-depth)),
+    0
+  );
+  transition: transform 850ms cubic-bezier(.23, .61, .36, 1);
+}
+
+.skill-plane--far {
+  --field-depth: .25;
+  color: #6b82755e;
+}
+
+.skill-plane--middle {
+  --field-depth: .55;
+  color: #536f618a;
+}
+
+.skill-plane--near {
+  --field-depth: 1;
+  color: #4a665992;
+}
+
+.skill-flight {
+  position: absolute;
+  inset-block: 0;
+  left: calc(var(--flight-x) + var(--flight-respawn-x, 0%));
+  width: 0;
+  animation: skill-fall var(--flight-duration) linear var(--flight-delay) infinite;
+}
+
+.skill-word {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translateX(-50%);
+  font: 500 var(--word-size)/1.1 var(--sans);
+  letter-spacing: -.025em;
+  white-space: nowrap;
+}
+
+.skill-plane--far .skill-word { filter: blur(.8px); }
+.skill-plane--middle .skill-word { filter: blur(.25px); }
+.skill-flight--central .skill-word { opacity: .62; }
+.skill-word--editorial {
+  font-family: var(--display);
+  font-style: italic;
+  letter-spacing: .005em;
+}
+.skill-word--warm { color: #9d665597; }
+.skill-word--shimmer {
+  animation: skill-chromatic-shift 3.1s steps(1, end) var(--flight-delay) infinite;
+}
+
+@keyframes skill-fall {
+  from { transform: translate3d(0, -2.35rem, 0); }
+  to { transform: translate3d(var(--flight-sway), calc(100% + 1.65rem), 0); }
+}
+
+@keyframes skill-chromatic-shift {
+  0%, 27%, 61%, 100% { text-shadow: none; transform: translateX(-50%); }
+  24%, 58% {
+    text-shadow: 1px 0 #af735342, -1px 0 #78918a52;
+    transform: translateX(calc(-50% + 1px));
+  }
+  26%, 60% {
+    text-shadow: -1px 0 #af735342, 1px 0 #78918a52;
+    transform: translateX(calc(-50% - 1px));
+  }
+}
+
+.hero[data-paused="true"] :is(.skill-flight, .skill-word--shimmer),
+.skill-field[data-offscreen] :is(.skill-flight, .skill-word--shimmer),
+body[data-showcase-open] :is(.skill-flight, .skill-word--shimmer),
+body:has(.portfolio-dialog[open]) :is(.skill-flight, .skill-word--shimmer) {
+  animation-play-state: paused;
+}
+
+.skill-summary {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 43rem) {
+  .skill-flight { left: calc(var(--flight-mobile-x) + var(--flight-respawn-x, 0%) * .65); }
+  .skill-flight--desktop { display: none; }
+  .skill-word {
+    font-size: max(.67rem, calc(var(--word-size) * .74));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skill-plane { transform: none; transition: none; }
+  .skill-word--shimmer { animation: none; }
+  .hero:not([data-paused="false"]) .skill-flight { animation-play-state: paused; }
+}

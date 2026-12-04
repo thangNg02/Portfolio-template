@@ -1,0 +1,81 @@
+.about-reveal { display: none; }
+
+.portfolio-dialog[data-editorial-view] {
+  --about-travel: calc(50vw - var(--ribbon-width) / 2);
+  --about-rail-inset: calc(50% - min(42vw, 34rem));
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  animation: none;
+}
+
+.portfolio-dialog[data-editorial-view]::backdrop {
+  background: transparent;
+  animation: none;
+}
+
+.portfolio-dialog[data-editorial-view] .about-reveal {
+  position: absolute;
+  inset: 0;
+  display: block;
+  pointer-events: none;
+}
+
+.about-wash {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 42%, #fffdf8 15%, transparent 70%),
+    var(--paper);
+  opacity: 0;
+}
+
+.about-ribbon-pair {
+  position: absolute;
+  inset-block: 0;
+  left: calc(50% - var(--ribbon-width) / 2);
+  width: var(--ribbon-width);
+  opacity: 0;
+}
+
+.about-ribbon-half {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--ribbon-paper);
+}
+
+.about-ribbon-pair .hero-ribbon-track { animation: none; }
+
+.portfolio-dialog[data-editorial-view] .portfolio-window-frame {
+  position: absolute;
+  inset: 0 var(--about-rail-inset);
+  clip-path: inset(0 50%);
+  opacity: 0;
+}
+.portfolio-dialog[data-editorial-view] .portfolio-window-toolbar {
+  min-height: var(--header-height);
+}
+
+.portfolio-dialog[data-editorial-view] .portfolio-window-toolbar h2 {
+  font: 600 clamp(1.95rem, 3.2vw, 3.25rem)/1 var(--display, Georgia, serif);
+  letter-spacing: -.042em;
+  text-transform: none;
+}
+
+.portfolio-dialog[data-editorial-view] .portfolio-window-body {
+  flex: 1;
+}
+
+.portfolio-dialog[data-window-leaving] .portfolio-window-body { pointer-events: none; }
+
+.portfolio-dialog[data-about-static] :is(.about-wash, .about-ribbon-pair, .portfolio-window-frame) {
+  opacity: 1;
+}
+.portfolio-dialog[data-about-static] [data-edge="left"] { transform: translateX(calc(-1 * var(--about-travel))); }
+.portfolio-dialog[data-about-static] [data-edge="right"] { transform: translateX(var(--about-travel)); }
+.portfolio-dialog[data-about-static] .portfolio-window-frame { clip-path: none; }

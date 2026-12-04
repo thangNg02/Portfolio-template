@@ -1,0 +1,102 @@
+@font-face {
+  font-family: "Mạch Display";
+  src: url("../fonts/cormorant-garamond-semibold.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Mạch Display";
+  src: url("../fonts/cormorant-garamond-semibold-italic.ttf") format("truetype");
+  font-style: italic;
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Be Vietnam Pro";
+  src: url("../fonts/BeVietnamPro-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Be Vietnam Pro";
+  src: url("../fonts/BeVietnamPro-Medium.ttf") format("truetype");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Be Vietnam Pro";
+  src: url("../fonts/BeVietnamPro-SemiBold.ttf") format("truetype");
+  font-weight: 600 900;
+  font-display: swap;
+}
+
+:root {
+  --paper: #f9f7f1;
+  --ink: #172d26;
+  --muted: #4e5a52;
+  --accent: #a94532;
+  --line: #dddcd2;
+  --display: "Mạch Display", Georgia, serif;
+  --sans: "Be Vietnam Pro", system-ui, sans-serif;
+  --gutter: clamp(1.35rem, 4.8vw, 5rem);
+  --header-height: 4.5rem;
+  --ribbon-width: clamp(2rem, 4.9vw, 4.15rem);
+  --ribbon-paper: #f3ead8;
+  --site-background:
+    radial-gradient(ellipse at 50% 8%, #fffdf8 12%, transparent 64%),
+    radial-gradient(ellipse at 94% 79%, #e3e8dc 0%, transparent 55%),
+    radial-gradient(ellipse at 9% 21%, #eee7d9 0%, transparent 50%),
+    var(--paper);
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --paper: #111111;
+  --ink: #f5eee0;
+  --muted: #bfbcb6;
+  --accent: #e7aa90;
+  --line: #3f3f3f;
+  --ribbon-paper: #3a3227;
+  --theme-layer: #1c1c1c;
+  --theme-hover: #292929;
+  --theme-border: #767676;
+  --site-background:
+    radial-gradient(ellipse at 50% 8%, #1d1d1d 8%, transparent 64%),
+    radial-gradient(ellipse at 94% 79%, #181818 0%, transparent 55%),
+    radial-gradient(ellipse at 9% 21%, #1a1a1a 0%, transparent 50%),
+    var(--paper);
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { overflow: hidden; overscroll-behavior: none; }
+body {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  height: 100vh;
+  height: 100dvh;
+  margin: 0;
+  overflow: hidden;
+  color: var(--ink);
+  background: var(--site-background);
+  font: 1rem/1.55 var(--sans);
+}
+main { min-height: 0; overflow: hidden; }
+main:focus { outline: none; }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { color: inherit; font: inherit; }
+:focus-visible { outline: 2px solid #b95541; outline-offset: 4px; }
+
+.skip-link {
+  position: fixed;
+  z-index: 10;
+  top: .5rem;
+  left: .5rem;
+  transform: translateY(-160%);
+  background: var(--ink);
+  color: var(--paper);
+  padding: .75rem 1rem;
+}
+.skip-link:focus { transform: none; }

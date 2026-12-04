@@ -1,0 +1,192 @@
+.photo-reveal { display: none; }
+
+.portfolio-dialog[data-view="thu-vien-anh"] {
+  --photo-thumb-size: clamp(2.5rem, min(4.2vw, 10dvh), 4.55rem);
+  --photo-gutter: clamp(.7rem, 3vw, 2.8rem);
+  --photo-ink: #f6f3eb;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--photo-ink);
+  animation: none;
+}
+
+.portfolio-dialog[data-view="thu-vien-anh"]::backdrop {
+  background: transparent;
+  animation: none;
+}
+
+.portfolio-dialog[data-view="thu-vien-anh"] .photo-reveal {
+  position: absolute;
+  inset: 0;
+  display: block;
+  pointer-events: none;
+}
+
+.photo-wash {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #4c514a;
+  opacity: 0;
+}
+
+.photo-wash img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.12);
+  filter: blur(30px) saturate(.72);
+  opacity: .57;
+}
+
+.photo-wash::after {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, #252c2794 1%, #242822c4 100%);
+  content: "";
+}
+
+.photo-flights {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, #000 4.75%, #000 95.25%, transparent);
+}
+
+.photo-flight {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+  background: #d8d6ca;
+}
+
+.photo-flight img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.portfolio-dialog[data-view="thu-vien-anh"] .portfolio-window-frame {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+}
+
+.portfolio-dialog[data-view="thu-vien-anh"] .portfolio-window-toolbar {
+  min-height: clamp(3.25rem, 8.5dvh, 4.2rem);
+  padding-inline: var(--photo-gutter);
+  opacity: 0;
+}
+
+.portfolio-dialog[data-view="thu-vien-anh"] .portfolio-window-toolbar h2 {
+  color: var(--photo-ink);
+  font-weight: 400;
+}
+
+.portfolio-dialog[data-view="thu-vien-anh"] .portfolio-window-close {
+  border-color: #f5f2e969;
+  border-radius: .18rem;
+  background: #f5f2e90c;
+  color: var(--photo-ink);
+  font-weight: 400;
+}
+
+.portfolio-dialog[data-view="thu-vien-anh"] .portfolio-window-close:hover {
+  background: #f5f2e926;
+}
+
+.portfolio-dialog[data-view="thu-vien-anh"] .portfolio-window-body {
+  display: grid;
+  flex: 1;
+  overflow: hidden;
+}
+
+.portfolio-photo-library:not([hidden]) {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  min-height: 0;
+  gap: clamp(.45rem, 2.2dvh, 1.35rem);
+  padding: 0 var(--photo-gutter) max(clamp(.7rem, 3dvh, 1.65rem), env(safe-area-inset-bottom));
+}
+
+.portfolio-photo-figure {
+  --photo-caption-gap: clamp(.55rem, 2dvh, 1.2rem);
+  container-type: size;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 0;
+  gap: var(--photo-caption-gap);
+  margin: 0;
+  opacity: 0;
+}
+
+.portfolio-photo-image {
+  width: auto;
+  height: auto;
+  max-width: min(100%, 76rem);
+  max-height: calc(100% - 1.66rem - var(--photo-caption-gap));
+  max-height: calc(100cqh - 1.66rem - var(--photo-caption-gap));
+  padding: clamp(.28rem, .65vw, .62rem);
+  border: 1px solid #ffffffaa;
+  background: #efeee4;
+  box-shadow: 0 1.2rem 3.25rem #11190d5c;
+  object-fit: contain;
+}
+
+.portfolio-photo-caption {
+  flex: none;
+  margin: 0;
+  color: var(--photo-ink);
+  font-size: clamp(.875rem, 1.25vw, 1.03rem);
+  line-height: 1.5;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.portfolio-photo-controls {
+  display: flex;
+  justify-content: safe center;
+  align-items: center;
+  gap: clamp(.28rem, .62vw, .66rem);
+  padding: .28rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #d9ddc899 transparent;
+  opacity: 0;
+}
+
+.portfolio-photo-thumb {
+  flex: none;
+  width: var(--photo-thumb-size);
+  height: var(--photo-thumb-size);
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid transparent;
+  border-radius: .23rem;
+  background: #353d34;
+  opacity: .63;
+  cursor: pointer;
+  transition: opacity .18s ease, border-color .18s ease;
+}
+
+.portfolio-photo-thumb img { width: 100%; height: 100%; border-radius: inherit; object-fit: cover; }
+.portfolio-photo-thumb[aria-pressed="true"] { border-color: #fdf9ea; opacity: 1; }
+.portfolio-photo-thumb:hover, .portfolio-photo-thumb:focus-visible { opacity: 1; }
+.portfolio-photo-thumb:focus-visible { outline-color: #fdf9ea; outline-offset: 2px; }
+
+.portfolio-dialog[data-photo-static] :is(.photo-wash, .portfolio-window-toolbar, .portfolio-photo-figure, .portfolio-photo-controls) {
+  opacity: 1;
+}

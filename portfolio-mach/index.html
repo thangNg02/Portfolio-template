@@ -1,0 +1,669 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f9f7f1">
+  <script src="js/theme.js"></script>
+  <meta name="description" content="Portfolio thiết kế của MẠCH. Các dự án về nhận diện thương hiệu, website và sản phẩm số.">
+  <title>Portfolio MẠCH.</title>
+  <link rel="icon" href="images/favicon.png" type="image/png">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/skill-field.css">
+  <link rel="stylesheet" href="css/dialogs.css">
+  <link rel="stylesheet" href="css/contact.css">
+  <link rel="stylesheet" href="css/skills-reveal.css">
+  <link rel="stylesheet" href="css/showcase.css">
+  <link rel="stylesheet" href="css/project-view.css">
+  <link rel="stylesheet" href="css/about-reveal.css">
+  <link rel="stylesheet" href="css/about-content.css">
+  <link rel="stylesheet" href="css/photo-reveal.css">
+  <link rel="stylesheet" href="css/theme.css">
+  <script src="js/showcase.js" defer></script>
+  <script src="js/about-reveal.js" defer></script>
+  <script src="js/photo-reveal.js" defer></script>
+  <script src="js/data/projects.js" defer></script>
+  <script src="js/skill-field.js" defer></script>
+  <script src="js/skills-reveal.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/photo-gallery.js" defer></script>
+  <script src="js/contact.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Đến nội dung</a>
+  <header class="site-header">
+    <a class="wordmark" href="#top" aria-label="Mạch, trang chủ">MẠCH<span>.</span></a>
+    <nav class="site-nav" aria-label="Điều hướng chính">
+      <button type="button" data-open-window="gioi-thieu" aria-haspopup="dialog" aria-controls="portfolio-dialog">Về tôi</button>
+      <button type="button" data-open-window="du-an" aria-haspopup="dialog" aria-controls="project-showcase">Dự án</button>
+      <div class="header-more">
+        <button class="more-toggle" type="button" aria-expanded="false" aria-controls="header-more-menu">
+          <span lang="en">More</span> <span class="more-indicator" aria-hidden="true"></span>
+        </button>
+        <div class="more-menu" id="header-more-menu" hidden>
+          <button type="button" data-open-window="ky-nang" aria-haspopup="dialog" aria-controls="portfolio-dialog" lang="en">Skills</button>
+          <button type="button" data-open-window="lien-he" aria-haspopup="dialog" aria-controls="portfolio-dialog">Liên hệ</button>
+          <button type="button" data-open-window="thu-vien-anh" aria-haspopup="dialog" aria-controls="portfolio-dialog">Thư viện ảnh</button>
+        </div>
+      </div>
+    </nav>
+    <button class="menu-toggle" type="button" data-open-window="menu" aria-label="Mở menu" aria-expanded="false" aria-haspopup="dialog" aria-controls="portfolio-dialog">
+      <span class="menu-icon" aria-hidden="true"></span>
+    </button>
+  </header>
+  <main id="main" tabindex="-1">
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="hero-ribbon" role="img" aria-label="Hành trình ngàn dặm bắt đầu từ một bước chân.">
+        <div class="hero-ribbon-track" aria-hidden="true">
+          <div class="hero-ribbon-set">
+            <div class="hero-ribbon-panel"><span>HÀNH TRÌNH NGÀN DẶM BẮT ĐẦU TỪ MỘT BƯỚC CHÂN.</span></div>
+            <div class="hero-ribbon-panel"><span>HÀNH TRÌNH NGÀN DẶM BẮT ĐẦU TỪ MỘT BƯỚC CHÂN.</span></div>
+          </div>
+          <div class="hero-ribbon-set">
+            <div class="hero-ribbon-panel"><span>HÀNH TRÌNH NGÀN DẶM BẮT ĐẦU TỪ MỘT BƯỚC CHÂN.</span></div>
+            <div class="hero-ribbon-panel"><span>HÀNH TRÌNH NGÀN DẶM BẮT ĐẦU TỪ MỘT BƯỚC CHÂN.</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="skill-field" id="skill-field" aria-hidden="true"></div>
+      <div class="hero-intro">
+        <p class="hero-label">PORTFOLIO MẠCH.</p>
+        <h1 id="hero-heading">Ý tưởng <em>&amp; thực tế</em></h1>
+        <p class="hero-description">Nhận diện thương hiệu, website và thiết kế sản phẩm số.</p>
+      </div>
+
+      <div class="stage">
+        <div class="marquee-wall" id="project-wall" aria-hidden="true"></div>
+        <div class="scene" role="img" aria-label="Một người dang tay trên đỉnh núi đá">
+          <div class="scene-art">
+            <img class="mountain" src="images/mountain.webp" alt="" width="1440" height="567" fetchpriority="high">
+            <span class="summit-shadow"></span>
+            <div class="portrait-stack">
+              <img class="portrait portrait--open-arms" src="images/portrait.webp" alt="" width="660" height="988" fetchpriority="high">
+              <div class="portrait-salute">
+                <img class="portrait portrait--greeting" src="images/portrait-greeting.webp" alt="" width="660" height="988" decoding="async" fetchpriority="low">
+                <img class="portrait portrait--bow" src="images/portrait-bow.webp" alt="" width="660" height="988" decoding="async" fetchpriority="low">
+              </div>
+            </div>
+          </div>
+        </div>
+        <section class="project-view" id="project-view" aria-labelledby="project-view-title" hidden inert>
+          <button class="project-view-close" type="button" data-project-view-close aria-label="Đóng chi tiết dự án">
+            <span aria-hidden="true"></span>
+          </button>
+          <div class="project-view-scroll">
+            <article class="project-view-layout">
+              <div class="project-view-copy">
+                <p class="project-view-category" data-project-category></p>
+                <h2 id="project-view-title" tabindex="-1" aria-live="polite" data-project-title></h2>
+                <p class="project-view-description" data-project-description></p>
+                <div class="project-view-switch" role="group" aria-label="Chuyển dự án">
+                  <button type="button" data-project-step="-1">Dự án trước</button>
+                  <button type="button" data-project-step="1">Dự án tiếp theo</button>
+                </div>
+                <p class="project-view-position" data-project-position></p>
+              </div>
+              <div class="project-view-media">
+                <div class="project-view-pair">
+                  <button class="project-view-frame" type="button" aria-haspopup="dialog" aria-controls="project-full-dialog" aria-label="Phóng to ảnh 1">
+                    <img class="project-view-image" alt="" data-project-image>
+                  </button>
+                  <button class="project-view-frame" type="button" aria-haspopup="dialog" aria-controls="project-full-dialog" aria-label="Phóng to ảnh 2">
+                    <img class="project-view-image" alt="" data-project-image>
+                  </button>
+                </div>
+                <div class="project-view-nav" role="group" aria-label="Duyệt ảnh dự án">
+                  <button type="button" aria-label="Cặp ảnh trước" data-step="-1"></button>
+                  <p class="project-view-gallery-position" role="status" data-project-gallery-position></p>
+                  <button type="button" aria-label="Cặp ảnh tiếp theo" data-step="1"></button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+      </div>
+      <div class="gallery-bar">
+        <div class="hero-controls">
+          <p class="fullscreen-status" role="status"></p>
+          <button class="motion-toggle" type="button" aria-label="Tạm dừng chuyển động" title="Tạm dừng chuyển động"><span class="motion-icon" aria-hidden="true"></span></button>
+          <button class="fullscreen-toggle" type="button" aria-label="Toàn màn hình" aria-pressed="false" title="Toàn màn hình" hidden><span class="fullscreen-icon" aria-hidden="true"></span></button>
+          <button class="theme-toggle" type="button" aria-label="Giao diện tối" aria-pressed="false" title="Chuyển sang giao diện tối" data-theme-toggle>
+            <img class="theme-icon theme-icon--moon" src="images/icons/moon.svg?v=icon-contrast" alt="" width="24" height="24">
+            <img class="theme-icon theme-icon--sun" src="images/icons/sun.svg?v=icon-contrast" alt="" width="24" height="24">
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="project-showcase" id="project-showcase" aria-labelledby="showcase-title">
+    <div class="showcase-fill" aria-hidden="true"></div>
+    <header class="showcase-chrome">
+      <h2 id="showcase-title" tabindex="-1">Dự án</h2>
+      <button class="showcase-close" type="button" data-showcase-close aria-label="Đóng danh sách dự án" title="Đóng danh sách dự án"><span aria-hidden="true">×</span></button>
+    </header>
+    <div class="showcase-board"></div>
+    <template id="showcase-card-template">
+      <button class="showcase-card" type="button" aria-controls="project-view">
+        <span class="showcase-photo" data-showcase-photo></span>
+        <span class="showcase-name"></span>
+      </button>
+    </template>
+    <div class="showcase-flights" aria-hidden="true"></div>
+  </dialog>
+
+  <dialog class="portfolio-dialog" id="portfolio-dialog" aria-labelledby="window-title">
+    <div class="about-reveal" aria-hidden="true">
+      <div class="about-wash"></div>
+      <div class="about-ribbon-pair">
+        <div class="about-ribbon-half" data-edge="left"></div>
+        <div class="about-ribbon-half" data-edge="right"></div>
+      </div>
+    </div>
+    <div class="photo-reveal" aria-hidden="true">
+      <div class="photo-wash">
+        <img src="images/photo-library/01-thumb.webp" alt="" width="128" height="192" decoding="async" data-photo-backdrop>
+      </div>
+      <div class="photo-flights"></div>
+    </div>
+    <div class="skills-reveal" aria-hidden="true">
+      <div class="skills-wash"></div>
+      <div class="skills-flights"></div>
+    </div>
+    <div class="portfolio-window-frame">
+      <header class="portfolio-window-toolbar">
+        <h2 id="window-title" tabindex="-1">Portfolio</h2>
+        <button class="portfolio-window-close" type="button" data-window-close aria-label="Đóng" autofocus><span aria-hidden="true">×</span></button>
+      </header>
+      <div class="portfolio-window-body" data-window-body>
+        <section class="portfolio-section" data-window-panel="gioi-thieu" hidden aria-labelledby="about-heading">
+          <div class="about-editorial">
+            <div class="about-profile">
+              <div class="about-profile-copy">
+                <p class="about-role">Nhận diện thương hiệu, website và sản phẩm số</p>
+                <h3 class="about-editorial-title" id="about-heading">Thiết kế <em>có chủ đích.</em></h3>
+                <p class="about-lead">Mình làm thiết kế dưới tên MẠCH. Trước khi chọn màu hay kiểu chữ, mình tìm hiểu người xem cần gì. Với website, có khi họ chỉ muốn tìm giờ mở cửa hoặc biết cách đặt lịch. Mình dựa vào những việc cụ thể như vậy để sắp xếp nội dung và thử giao diện.</p>
+                <button class="about-button" type="button" data-open-window="du-an" aria-haspopup="dialog" aria-controls="project-showcase">Xem dự án</button>
+              </div>
+              <figure class="about-profile-image">
+                <img src="images/about-portrait.webp" alt="Chân dung bên bàn làm việc" width="800" height="1000" decoding="async">
+              </figure>
+            </div>
+
+            <div class="about-story">
+              <figure class="about-story-image">
+                <img src="images/about-studio.webp" alt="Sổ phác thảo và mẫu giấy màu trên bàn gỗ" width="1120" height="746" loading="lazy" decoding="async">
+              </figure>
+              <div class="about-story-copy">
+                <h4 class="about-section-heading">Từ nội dung đến hình thức</h4>
+                <p>Mình đưa nội dung dự kiến vào bản phác thảo từ sớm, kể cả những phần dễ bị bỏ qua như giá sản phẩm hay tên danh mục dài. Nhờ vậy, mình biết bố cục có còn rõ ràng khi đưa lên điện thoại hay không.</p>
+                <p>Khi thứ tự đọc đã ổn, mình chọn kiểu chữ, màu sắc và hình ảnh. Mình dùng chuyển động ở những chỗ cần phản hồi rõ, chẳng hạn khi mở ảnh lớn hoặc chuyển sang một dự án khác.</p>
+              </div>
+            </div>
+
+            <section class="about-practice" aria-labelledby="about-practice-heading">
+              <h4 class="about-section-heading" id="about-practice-heading">Mình có thể giúp gì?</h4>
+              <div class="about-practice-grid">
+                <article>
+                  <h5>Nhận diện thương hiệu</h5>
+                  <p>Thiết kế logo, bảng màu và kiểu chữ. Mình thử bộ nhận diện trên những thứ sẽ dùng hằng ngày, từ nhãn hộp đến ảnh đăng mạng xã hội.</p>
+                </article>
+                <article>
+                  <h5>Website</h5>
+                  <p>Sắp xếp nội dung, thiết kế cho máy tính và điện thoại, rồi dựng giao diện để thử trực tiếp trên trình duyệt.</p>
+                </article>
+                <article>
+                  <h5>Sản phẩm số</h5>
+                  <p>Phác các bước người dùng sẽ đi qua, thiết kế thành phần dùng chung và dựng bản mẫu có thể bấm thử.</p>
+                </article>
+              </div>
+            </section>
+
+            <section class="about-process" aria-labelledby="about-process-heading">
+              <h4 class="about-section-heading" id="about-process-heading">Cách mình làm việc</h4>
+              <ol class="about-process-list">
+                <li>
+                  <h5>Làm rõ đề bài</h5>
+                  <p>Cùng bạn xác định dự án phục vụ ai, cần giải quyết việc gì và đã có những nội dung nào.</p>
+                </li>
+                <li>
+                  <h5>Dựng và thử</h5>
+                  <p>Dùng nội dung dự kiến để dựng vài phương án. Với giao diện số, mình thử các thao tác chính trên máy tính và điện thoại.</p>
+                </li>
+                <li>
+                  <h5>Hoàn thiện và bàn giao</h5>
+                  <p>Chỉnh theo góp ý, kiểm tra lần cuối và bàn giao tệp cùng hướng dẫn để bạn có thể dùng tiếp.</p>
+                </li>
+              </ol>
+            </section>
+
+            <section aria-labelledby="about-work-heading">
+              <h4 class="about-section-heading" id="about-work-heading">Một vài dự án ý tưởng</h4>
+              <div class="about-work-grid">
+                <figure>
+                  <img src="images/terra.webp" alt="Khu nghỉ bằng đá nép bên sườn đồi" width="764" height="337" loading="lazy" decoding="async">
+                  <figcaption>
+                    <h5>Terra</h5>
+                    <p>Bộ nhận diện cho một khu nghỉ giữa đồi đá, với sắc đất và giấy dập nổi gợi vân đá.</p>
+                  </figcaption>
+                </figure>
+                <figure>
+                  <img src="images/arc.webp" alt="Biểu đồ màu hổ phách trên màn hình Arc" width="764" height="337" loading="lazy" decoding="async">
+                  <figcaption>
+                    <h5>Arc</h5>
+                    <p>Bảng theo dõi danh mục cho nhóm nhỏ, với biểu đồ giá trị và giao dịch gần đây trên cùng một trang.</p>
+                  </figcaption>
+                </figure>
+                <figure>
+                  <img src="images/lumen.webp" alt="Đèn bàn dáng vòm bằng kính gân, viền kim loại" width="764" height="337" loading="lazy" decoding="async">
+                  <figcaption>
+                    <h5>Lumen</h5>
+                    <p>Website giới thiệu đèn bàn, dùng ảnh cận để thấy lớp kính gân và ánh sáng đi qua kính.</p>
+                  </figcaption>
+                </figure>
+              </div>
+            </section>
+
+            <section class="about-contact" aria-labelledby="about-contact-heading">
+              <div>
+                <h4 class="about-section-heading" id="about-contact-heading">Bạn có dự án muốn trao đổi?</h4>
+                <p>Kể mình nghe ý tưởng của bạn, những gì đã có và thời điểm bạn muốn bắt đầu.</p>
+              </div>
+              <button class="about-button" type="button" data-open-window="lien-he" aria-haspopup="dialog" aria-controls="portfolio-dialog">Liên hệ</button>
+            </section>
+          </div>
+        </section>
+        <section class="portfolio-section portfolio-skills" data-window-panel="ky-nang" hidden
+          aria-labelledby="window-title" aria-describedby="skills-assessment-note">
+          <p id="skills-assessment-note" hidden>Mức độ tự đánh giá, số liệu minh họa.</p>
+          <section class="skills-group" aria-labelledby="skills-group-product">
+            <h3 class="skills-group-title" id="skills-group-product" data-skills-group-title>Sản phẩm số</h3>
+            <ul class="skills-rows" role="list">
+              <li data-skills-row="90">
+                <span class="skills-label">
+                  <img class="skills-icon skills-icon--line" src="images/icons/skill-ui-design.svg?v=icon-contrast" alt="" width="24" height="24">
+                  <span class="skills-name" id="skills-name-ui-design">UI Design</span>
+                </span>
+                <span class="skills-track" role="meter" aria-labelledby="skills-name-ui-design" aria-valuemin="0" aria-valuemax="100">
+                  <span class="skills-fill"></span>
+                </span>
+                <span class="skills-value" aria-hidden="true"></span>
+              </li>
+              <li data-skills-row="70">
+                <span class="skills-label">
+                  <img class="skills-icon skills-icon--line" src="images/icons/skill-ux-research.svg?v=icon-contrast" alt="" width="24" height="24">
+                  <span class="skills-name" id="skills-name-ux-research">UX Research</span>
+                </span>
+                <span class="skills-track" role="meter" aria-labelledby="skills-name-ux-research" aria-valuemin="0" aria-valuemax="100">
+                  <span class="skills-fill"></span>
+                </span>
+                <span class="skills-value" aria-hidden="true"></span>
+              </li>
+              <li data-skills-row="80">
+                <span class="skills-label">
+                  <img class="skills-icon skills-icon--line" src="images/icons/skill-design-systems.svg?v=icon-contrast" alt="" width="24" height="24">
+                  <span class="skills-name" id="skills-name-design-systems">Design Systems</span>
+                </span>
+                <span class="skills-track" role="meter" aria-labelledby="skills-name-design-systems" aria-valuemin="0" aria-valuemax="100">
+                  <span class="skills-fill"></span>
+                </span>
+                <span class="skills-value" aria-hidden="true"></span>
+              </li>
+              <li data-skills-row="85">
+                <span class="skills-label">
+                  <img class="skills-icon skills-icon--line" src="images/icons/skill-prototyping.svg?v=icon-contrast" alt="" width="24" height="24">
+                  <span class="skills-name" id="skills-name-prototyping">Prototyping</span>
+                </span>
+                <span class="skills-track" role="meter" aria-labelledby="skills-name-prototyping" aria-valuemin="0" aria-valuemax="100">
+                  <span class="skills-fill"></span>
+                </span>
+                <span class="skills-value" aria-hidden="true"></span>
+              </li>
+            </ul>
+          </section>
+          <section class="skills-group" aria-labelledby="skills-group-development">
+            <h3 class="skills-group-title" id="skills-group-development" data-skills-group-title>Lập trình web</h3>
+            <ul class="skills-rows" role="list">
+              <li data-skills-row="94">
+                <span class="skills-label">
+                  <img class="skills-icon" src="images/icons/skill-html.svg" alt="" width="24" height="24">
+                  <span class="skills-name" id="skills-name-html">HTML</span>
+                </span>
+                <span class="skills-track" role="meter" aria-labelledby="skills-name-html" aria-valuemin="0" aria-valuemax="100">
+                  <span class="skills-fill"></span>
+                </span>
+                <span class="skills-value" aria-hidden="true"></span>
+              </li>
+              <li data-skills-row="92">
+                <span class="skills-label">
+                  <img class="skills-icon" src="images/icons/skill-css.svg" alt="" width="24" height="24">
+                  <span class="skills-name" id="skills-name-css">CSS</span>
+                </span>
+                <span class="skills-track" role="meter" aria-labelledby="skills-name-css" aria-valuemin="0" aria-valuemax="100">
+                  <span class="skills-fill"></span>
+                </span>
+                <span class="skills-value" aria-hidden="true"></span>
+              </li>
+              <li data-skills-row="80">
+                <span class="skills-label">
+                  <img class="skills-icon" src="images/icons/skill-javascript.svg" alt="" width="24" height="24">
+                  <span class="skills-name" id="skills-name-javascript">JavaScript</span>
+                </span>
+                <span class="skills-track" role="meter" aria-labelledby="skills-name-javascript" aria-valuemin="0" aria-valuemax="100">
+                  <span class="skills-fill"></span>
+                </span>
+                <span class="skills-value" aria-hidden="true"></span>
+              </li>
+              <li data-skills-row="84">
+                <span class="skills-label">
+                  <img class="skills-icon skills-icon--line" src="images/icons/skill-front-end.svg?v=icon-contrast" alt="" width="24" height="24">
+                  <span class="skills-name" id="skills-name-front-end">Front-end</span>
+                </span>
+                <span class="skills-track" role="meter" aria-labelledby="skills-name-front-end" aria-valuemin="0" aria-valuemax="100">
+                  <span class="skills-fill"></span>
+                </span>
+                <span class="skills-value" aria-hidden="true"></span>
+              </li>
+            </ul>
+          </section>
+          <section class="skills-group" aria-labelledby="skills-group-brand">
+            <h3 class="skills-group-title" id="skills-group-brand" data-skills-group-title>Thương hiệu &amp; hình ảnh</h3>
+            <ul class="skills-rows" role="list">
+              <li data-skills-row="88">
+                <span class="skills-label">
+                  <img class="skills-icon skills-icon--line" src="images/icons/skill-brand-identity.svg?v=icon-contrast" alt="" width="24" height="24">
+                  <span class="skills-name" id="skills-name-brand-identity">Brand Identity</span>
+                </span>
+                <span class="skills-track" role="meter" aria-labelledby="skills-name-brand-identity" aria-valuemin="0" aria-valuemax="100">
+                  <span class="skills-fill"></span>
+                </span>
+                <span class="skills-value" aria-hidden="true"></span>
+              </li>
+              <li data-skills-row="84">
+                <span class="skills-label">
+                  <img class="skills-icon skills-icon--line" src="images/icons/skill-art-direction.svg?v=icon-contrast" alt="" width="24" height="24">
+                  <span class="skills-name" id="skills-name-art-direction">Art Direction</span>
+                </span>
+                <span class="skills-track" role="meter" aria-labelledby="skills-name-art-direction" aria-valuemin="0" aria-valuemax="100">
+                  <span class="skills-fill"></span>
+                </span>
+                <span class="skills-value" aria-hidden="true"></span>
+              </li>
+              <li data-skills-row="90">
+                <span class="skills-label">
+                  <img class="skills-icon skills-icon--line" src="images/icons/skill-typography.svg?v=icon-contrast" alt="" width="24" height="24">
+                  <span class="skills-name" id="skills-name-typography">Typography</span>
+                </span>
+                <span class="skills-track" role="meter" aria-labelledby="skills-name-typography" aria-valuemin="0" aria-valuemax="100">
+                  <span class="skills-fill"></span>
+                </span>
+                <span class="skills-value" aria-hidden="true"></span>
+              </li>
+              <li data-skills-row="68">
+                <span class="skills-label">
+                  <img class="skills-icon skills-icon--line" src="images/icons/skill-motion.svg?v=icon-contrast" alt="" width="24" height="24">
+                  <span class="skills-name" id="skills-name-motion">Motion</span>
+                </span>
+                <span class="skills-track" role="meter" aria-labelledby="skills-name-motion" aria-valuemin="0" aria-valuemax="100">
+                  <span class="skills-fill"></span>
+                </span>
+                <span class="skills-value" aria-hidden="true"></span>
+              </li>
+            </ul>
+          </section>
+          <section class="skills-group" aria-labelledby="skills-group-web-design">
+            <h3 class="skills-group-title" id="skills-group-web-design" data-skills-group-title>Thiết kế web</h3>
+            <ul class="skills-rows" role="list">
+              <li data-skills-row="92">
+                <span class="skills-label">
+                  <img class="skills-icon skills-icon--line" src="images/icons/skill-web-design.svg?v=icon-contrast" alt="" width="24" height="24">
+                  <span class="skills-name" id="skills-name-web-design">Web Design</span>
+                </span>
+                <span class="skills-track" role="meter" aria-labelledby="skills-name-web-design" aria-valuemin="0" aria-valuemax="100">
+                  <span class="skills-fill"></span>
+                </span>
+                <span class="skills-value" aria-hidden="true"></span>
+              </li>
+              <li data-skills-row="90">
+                <span class="skills-label">
+                  <img class="skills-icon skills-icon--line" src="images/icons/skill-layout.svg?v=icon-contrast" alt="" width="24" height="24">
+                  <span class="skills-name" id="skills-name-layout">Layout</span>
+                </span>
+                <span class="skills-track" role="meter" aria-labelledby="skills-name-layout" aria-valuemin="0" aria-valuemax="100">
+                  <span class="skills-fill"></span>
+                </span>
+                <span class="skills-value" aria-hidden="true"></span>
+              </li>
+              <li data-skills-row="89">
+                <span class="skills-label">
+                  <img class="skills-icon skills-icon--line" src="images/icons/skill-responsive.svg?v=icon-contrast" alt="" width="24" height="24">
+                  <span class="skills-name" id="skills-name-responsive">Responsive</span>
+                </span>
+                <span class="skills-track" role="meter" aria-labelledby="skills-name-responsive" aria-valuemin="0" aria-valuemax="100">
+                  <span class="skills-fill"></span>
+                </span>
+                <span class="skills-value" aria-hidden="true"></span>
+              </li>
+              <li data-skills-row="94">
+                <span class="skills-label">
+                  <img class="skills-icon" src="images/icons/skill-figma.svg" alt="" width="24" height="24">
+                  <span class="skills-name" id="skills-name-figma">Figma</span>
+                </span>
+                <span class="skills-track" role="meter" aria-labelledby="skills-name-figma" aria-valuemin="0" aria-valuemax="100">
+                  <span class="skills-fill"></span>
+                </span>
+                <span class="skills-value" aria-hidden="true"></span>
+              </li>
+            </ul>
+          </section>
+        </section>
+        <section class="portfolio-section portfolio-photo-library" data-window-panel="thu-vien-anh" hidden aria-label="Thư viện ảnh" data-photo-gallery>
+          <figure class="portfolio-photo-figure" id="photo-library-display">
+            <img class="portfolio-photo-image" src="images/photo-library/01.webp" alt="Người mặc áo len xám nhìn thẳng vào ống kính" width="1200" height="1800" decoding="async" data-photo-image>
+            <figcaption class="portfolio-photo-caption" aria-live="polite" data-photo-caption>Áo len xám</figcaption>
+          </figure>
+          <div class="portfolio-photo-controls" role="group" aria-label="Chọn ảnh">
+            <button class="portfolio-photo-thumb" type="button" aria-pressed="true" aria-label="Áo len xám" aria-controls="photo-library-display"
+              data-photo-choice data-photo-alt="Người mặc áo len xám nhìn thẳng vào ống kính" data-photo-src="images/photo-library/01.webp" data-photo-width="1200" data-photo-height="1800">
+              <img src="images/photo-library/01-thumb.webp" alt="" width="128" height="192" decoding="async">
+            </button>
+            <button class="portfolio-photo-thumb" type="button" aria-pressed="false" aria-label="Tường màu đất" aria-controls="photo-library-display"
+              data-photo-choice data-photo-alt="Chân dung với áo thun đen trước bức tường nâu" data-photo-src="images/photo-library/02.webp" data-photo-width="1200" data-photo-height="1800">
+              <img src="images/photo-library/02-thumb.webp" alt="" width="128" height="192" decoding="async">
+            </button>
+            <button class="portfolio-photo-thumb" type="button" aria-pressed="false" aria-label="Họa tiết xanh cam" aria-controls="photo-library-display"
+              data-photo-choice data-photo-alt="Chân dung tóc ngắn, một tay chạm cổ áo trắng" data-photo-src="images/photo-library/03.webp" data-photo-width="1200" data-photo-height="1800">
+              <img src="images/photo-library/03-thumb.webp" alt="" width="128" height="192" decoding="async">
+            </button>
+            <button class="portfolio-photo-thumb" type="button" aria-pressed="false" aria-label="Tóc đỏ bên tường gạch" aria-controls="photo-library-display"
+              data-photo-choice data-photo-alt="Người tóc đỏ nhìn lại qua vai, bên tường gạch nâu" data-photo-src="images/photo-library/04.webp" data-photo-width="1200" data-photo-height="1800">
+              <img src="images/photo-library/04-thumb.webp" alt="" width="128" height="192" decoding="async">
+            </button>
+            <button class="portfolio-photo-thumb" type="button" aria-pressed="false" aria-label="Áo khoác denim" aria-controls="photo-library-display"
+              data-photo-choice data-photo-alt="Hai tay giữ ve áo denim, phía sau là những tòa nhà" data-photo-src="images/photo-library/05.webp" data-photo-width="1200" data-photo-height="1800">
+              <img src="images/photo-library/05-thumb.webp" alt="" width="128" height="192" decoding="async">
+            </button>
+            <button class="portfolio-photo-thumb" type="button" aria-pressed="false" aria-label="Vàng dưới trời xanh" aria-controls="photo-library-display"
+              data-photo-choice data-photo-alt="Một người diện đồ vàng đứng trên bậc bê tông" data-photo-src="images/photo-library/06.webp" data-photo-width="1300" data-photo-height="1800">
+              <img src="images/photo-library/06-thumb.webp" alt="" width="139" height="192" decoding="async">
+            </button>
+            <button class="portfolio-photo-thumb" type="button" aria-pressed="false" aria-label="Vest xanh" aria-controls="photo-library-display"
+              data-photo-choice data-photo-alt="Người mặc vest xanh bước qua mặt tiền kính" data-photo-src="images/photo-library/07.webp" data-photo-width="1200" data-photo-height="1800">
+              <img src="images/photo-library/07-thumb.webp" alt="" width="128" height="192" decoding="async">
+            </button>
+            <button class="portfolio-photo-thumb" type="button" aria-pressed="false" aria-label="Áo cổ lọ đen" aria-controls="photo-library-display"
+              data-photo-choice data-photo-alt="Tóc bob và áo cổ lọ đen trên nền xám nhạt" data-photo-src="images/photo-library/08.webp" data-photo-width="1440" data-photo-height="1800">
+              <img src="images/photo-library/08-thumb.webp" alt="" width="154" height="192" decoding="async">
+            </button>
+            <button class="portfolio-photo-thumb" type="button" aria-pressed="false" aria-label="Mũ vành đen" aria-controls="photo-library-display"
+              data-photo-choice data-photo-alt="Mái tóc xoăn lộ dưới vành mũ đen" data-photo-src="images/photo-library/09.webp" data-photo-width="1200" data-photo-height="1800">
+              <img src="images/photo-library/09-thumb.webp" alt="" width="128" height="192" decoding="async">
+            </button>
+            <button class="portfolio-photo-thumb" type="button" aria-pressed="false" aria-label="Áo denim và nền hồng" aria-controls="photo-library-display"
+              data-photo-choice data-photo-alt="Tóc búi cao và áo khoác denim trên nền hồng" data-photo-src="images/photo-library/10.webp" data-photo-width="1200" data-photo-height="1800">
+              <img src="images/photo-library/10-thumb.webp" alt="" width="128" height="192" decoding="async">
+            </button>
+            <button class="portfolio-photo-thumb" type="button" aria-pressed="false" aria-label="Khung cửa xanh" aria-controls="photo-library-display"
+              data-photo-choice data-photo-alt="Chân dung tóc dài bên khung cửa xanh" data-photo-src="images/photo-library/11.webp" data-photo-width="1200" data-photo-height="1800">
+              <img src="images/photo-library/11-thumb.webp" alt="" width="128" height="192" decoding="async">
+            </button>
+            <button class="portfolio-photo-thumb" type="button" aria-pressed="false" aria-label="Vest xám kẻ sọc" aria-controls="photo-library-display"
+              data-photo-choice data-photo-alt="Vest xám kẻ sọc và cà vạt đen, phía sau là hàng cây" data-photo-src="images/photo-library/12.webp" data-photo-width="1201" data-photo-height="1800">
+              <img src="images/photo-library/12-thumb.webp" alt="" width="128" height="192" decoding="async">
+            </button>
+            <button class="portfolio-photo-thumb" type="button" aria-pressed="false" aria-label="Ô cửa tròn" aria-controls="photo-library-display"
+              data-photo-choice data-photo-alt="Một người ngồi trên bệ, sau lưng là ô cửa tròn" data-photo-src="images/photo-library/13.webp" data-photo-width="1440" data-photo-height="1800">
+              <img src="images/photo-library/13-thumb.webp" alt="" width="154" height="192" decoding="async">
+            </button>
+            <button class="portfolio-photo-thumb" type="button" aria-pressed="false" aria-label="Nắng trên phố" aria-controls="photo-library-display"
+              data-photo-choice data-photo-alt="Người đeo kính và mặc ghi lê xanh đứng trên phố" data-photo-src="images/photo-library/14.webp" data-photo-width="1800" data-photo-height="1200">
+              <img src="images/photo-library/14-thumb.webp" alt="" width="192" height="128" decoding="async">
+            </button>
+            <button class="portfolio-photo-thumb" type="button" aria-pressed="false" aria-label="Nắng qua tán cây" aria-controls="photo-library-display"
+              data-photo-choice data-photo-alt="Người tóc vàng ngoảnh lại dưới tán cây" data-photo-src="images/photo-library/15.webp" data-photo-width="1201" data-photo-height="1800">
+              <img src="images/photo-library/15-thumb.webp" alt="" width="128" height="192" decoding="async">
+            </button>
+            <button class="portfolio-photo-thumb" type="button" aria-pressed="false" aria-label="Ánh xanh tím" aria-controls="photo-library-display"
+              data-photo-choice data-photo-alt="Ánh đèn xanh tím hắt lên gương mặt" data-photo-src="images/photo-library/16.webp" data-photo-width="1439" data-photo-height="1800">
+              <img src="images/photo-library/16-thumb.webp" alt="" width="154" height="192" decoding="async">
+            </button>
+            <button class="portfolio-photo-thumb" type="button" aria-pressed="false" aria-label="Áo khoác màu be" aria-controls="photo-library-display"
+              data-photo-choice data-photo-alt="Người mặc áo khoác be ngồi trước bức tường sáng" data-photo-src="images/photo-library/17.webp" data-photo-width="1200" data-photo-height="1800">
+              <img src="images/photo-library/17-thumb.webp" alt="" width="128" height="192" decoding="async">
+            </button>
+            <button class="portfolio-photo-thumb" type="button" aria-pressed="false" aria-label="Chân dung nền xám" aria-controls="photo-library-display"
+              data-photo-choice data-photo-alt="Một người nghiêng vai, tay chạm tóc trên nền xám" data-photo-src="images/photo-library/18.webp" data-photo-width="1200" data-photo-height="1800">
+              <img src="images/photo-library/18-thumb.webp" alt="" width="128" height="192" decoding="async">
+            </button>
+            <button class="portfolio-photo-thumb" type="button" aria-pressed="false" aria-label="Trời sao trên núi" aria-controls="photo-library-display"
+              data-photo-choice data-photo-alt="Dãy núi phủ tuyết dưới dải sao tím hồng" data-photo-src="images/photo-library/19.webp" data-photo-width="1800" data-photo-height="1201">
+              <img src="images/photo-library/19-thumb.webp" alt="" width="192" height="128" decoding="async">
+            </button>
+          </div>
+        </section>
+        <section class="portfolio-section portfolio-contact" data-window-panel="lien-he" hidden aria-labelledby="contact-heading">
+          <div class="about-editorial">
+            <section class="contact-compose" aria-labelledby="contact-heading">
+              <h3 class="about-section-heading" id="contact-heading">Trao đổi về dự án</h3>
+              <p id="contact-form-note">Bạn muốn làm gì và khi nào cần? Viết vài dòng rồi sao chép hoặc tải bản nháp để gửi sau.</p>
+              <form class="contact-form" method="dialog" aria-labelledby="contact-heading" aria-describedby="contact-form-note" data-contact-form>
+                <div class="contact-fields">
+                  <div class="contact-field">
+                    <label for="contact-family-name">Họ và tên đệm <span class="contact-field-optional">(tùy chọn)</span></label>
+                    <input id="contact-family-name" name="familyName" autocomplete="family-name">
+                  </div>
+                  <div class="contact-field">
+                    <label for="contact-name">Tên</label>
+                    <input id="contact-name" name="name" autocomplete="given-name" required>
+                  </div>
+                  <div class="contact-field">
+                    <label for="contact-email">Email</label>
+                    <input id="contact-email" name="email" type="email" autocomplete="email" required>
+                  </div>
+                  <div class="contact-field">
+                    <label for="contact-phone">Số điện thoại <span class="contact-field-optional">(tùy chọn)</span></label>
+                    <input id="contact-phone" name="phone" type="tel" autocomplete="tel">
+                  </div>
+                  <div class="contact-field contact-field-wide">
+                    <label for="contact-message">Lời nhắn</label>
+                    <textarea id="contact-message" name="message" rows="5" placeholder="Mình muốn làm website giới thiệu xưởng gốm, dự kiến ra mắt sau 6 tuần." required></textarea>
+                  </div>
+                </div>
+                <div class="contact-actions">
+                  <button class="about-button" type="submit" data-contact-copy disabled>Sao chép bản nháp</button>
+                  <button class="contact-secondary" type="button" data-contact-download hidden disabled>Tải bản nháp</button>
+                </div>
+                <p class="contact-status" role="status" data-contact-status></p>
+                <div class="contact-field" data-contact-fallback hidden>
+                  <label for="contact-draft">Bản nháp</label>
+                  <textarea id="contact-draft" rows="5" readonly></textarea>
+                </div>
+              </form>
+            </section>
+          </div>
+        </section>
+        <nav class="portfolio-window-menu" aria-label="Điều hướng chính" data-window-panel="menu" hidden>
+          <div class="drawer-navigation">
+            <button class="drawer-featured" type="button" data-open-window="du-an" aria-haspopup="dialog" aria-controls="project-showcase">
+              <img class="drawer-featured-image" src="images/terra.webp" alt="" width="764" height="337" loading="lazy" decoding="async">
+              <span class="drawer-featured-copy">
+                <span class="drawer-featured-label">
+                  <img class="drawer-nav-icon" src="images/icons/project.svg?v=icon-contrast" alt="" width="24" height="24">
+                  <span>Dự án</span>
+                </span>
+                <span class="drawer-featured-arrow" aria-hidden="true">→</span>
+              </span>
+            </button>
+            <div class="drawer-card-grid">
+              <button class="drawer-card" type="button" data-open-window="gioi-thieu" aria-controls="portfolio-dialog">
+                <img class="drawer-nav-icon" src="images/icons/about.svg?v=icon-contrast" alt="" width="24" height="24">
+                <span>Về tôi</span>
+              </button>
+              <button class="drawer-card" type="button" data-open-window="ky-nang" aria-controls="portfolio-dialog">
+                <img class="drawer-nav-icon" src="images/icons/skills.svg?v=icon-contrast" alt="" width="24" height="24">
+                <span lang="en">Skills</span>
+              </button>
+              <button class="drawer-card" type="button" data-open-window="thu-vien-anh" aria-controls="portfolio-dialog">
+                <img class="drawer-nav-icon" src="images/icons/photo-library.svg?v=icon-contrast" alt="" width="24" height="24">
+                <span>Thư viện ảnh</span>
+              </button>
+              <button class="drawer-card" type="button" disabled>
+                <img class="drawer-nav-icon" src="images/icons/services.svg?v=icon-contrast" alt="" width="24" height="24">
+                <span>Dịch vụ</span>
+              </button>
+            </div>
+            <button class="drawer-contact" type="button" data-open-window="lien-he" aria-controls="portfolio-dialog">
+              <span class="drawer-contact-label">
+                <img class="drawer-nav-icon" src="images/icons/contact.svg?v=icon-contrast" alt="" width="24" height="24">
+                <span>Liên hệ</span>
+              </span>
+              <span class="drawer-contact-arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
+          <div class="drawer-footer">
+            <ul class="drawer-socials" aria-label="Mạng xã hội (mẫu)">
+              <li>
+                <span class="drawer-social" role="img" aria-label="Facebook">
+                  <img src="images/icons/facebook.svg?v=icon-contrast" alt="" width="24" height="24">
+                </span>
+              </li>
+              <li>
+                <span class="drawer-social" role="img" aria-label="YouTube">
+                  <img src="images/icons/youtube.svg?v=icon-contrast" alt="" width="24" height="24">
+                </span>
+              </li>
+              <li>
+                <span class="drawer-social" role="img" aria-label="Instagram">
+                  <img src="images/icons/instagram.svg?v=icon-contrast" alt="" width="24" height="24">
+                </span>
+              </li>
+            </ul>
+            <dl class="drawer-details">
+              <div>
+                <dt>Điện thoại</dt>
+                <dd>0909.999.999 <small>(mẫu)</small></dd>
+              </div>
+              <div>
+                <dt>Địa chỉ</dt>
+                <dd>Bến Thành, TP. Hồ Chí Minh <small>(mẫu)</small></dd>
+              </div>
+            </dl>
+          </div>
+        </nav>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="project-full-dialog" id="project-full-dialog" aria-labelledby="project-full-title">
+    <header class="project-full-header">
+      <h2 class="project-full-title" id="project-full-title" aria-live="polite" aria-atomic="true">Ảnh dự án</h2>
+      <button class="project-full-close" type="button" aria-label="Đóng ảnh" data-project-full-close autofocus><span aria-hidden="true">×</span></button>
+    </header>
+    <div class="project-full-stage" data-project-full-stage>
+      <img class="project-full-image" id="project-full-image" alt="" draggable="false" data-project-full-image>
+    </div>
+    <div class="project-full-thumbnails" role="group" aria-label="Chọn ảnh dự án" data-project-full-thumbnails></div>
+  </dialog>
+</body>
+</html>
